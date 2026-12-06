@@ -191,7 +191,7 @@ function &dvwaPageNewGrab() {
 
 function dvwaThemeGet() {
 	if (isset($_COOKIE['theme'])) {
-		return $_COOKIE[ 'theme' ];
+		return htmlspecialchars($_COOKIE['theme'], ENT_QUOTES, 'UTF-8');
 	}
 	return 'light';
 }
@@ -205,7 +205,7 @@ function dvwaSecurityLevelGet() {
 		return $_COOKIE[ 'security' ];
 	}
 
-	// If not, check to see if authentication is disabled, if it is, use
+	// I not, check to see if authentication is disabled, if it is, use
 	// the default security level.
 	if (array_key_exists("disable_authentication", $_DVWA) && $_DVWA['disable_authentication']) {
 		return $_DVWA[ 'default_security_level' ];

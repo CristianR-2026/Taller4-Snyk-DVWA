@@ -15,6 +15,19 @@ if (array_key_exists ("id", $_GET) &&
 	$security = $_GET[ 'security' ];
 	$locale = $_GET[ 'locale' ];
 
+// Lista blanca de módulos válidos (ids de vulnerabilidad existentes en DVWA)
+$allowed_ids = array('sqli', 'sqli_blind', 'xss_r', 'xss_s', 'csrf', 'exec',
+                      'fi', 'upload', 'brute', 'captcha', 'view_source');
+if (!in_array($id, $allowed_ids, true)) {
+	die('ID de módulo no permitido.');
+}
+
+// Lista blanca de locales válidos
+$allowed_locales = array('en', 'es');
+if (!in_array($locale, $allowed_locales, true)) {
+	$locale = 'en';
+}
+
 	ob_start();
 	if ($locale == 'en') {
 		eval( '?>' . file_get_contents( DVWA_WEB_PAGE_TO_ROOT . "vulnerabilities/{$id}/help/help.php" ) . '<?php ' );
