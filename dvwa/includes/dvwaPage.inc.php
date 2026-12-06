@@ -402,7 +402,7 @@ function dvwaHtmlEcho( $pPage ) {
 
 	</head>
 
-	<body class=\"home " . dvwaThemeGet() . "\">
+	<body class=\"home " . htmlspecialchars(dvwaThemeGet(), ENT_QUOTES, 'UTF-8') . "\">
 		<div id=\"container\">
 
 			<div id=\"header\">
